@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Artificial Intelligence Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1e3a8a;
+    }
+
+    .description {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .question {
+      margin-bottom: 25px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #f9fafc;
+    }
+
+    .question h3 {
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      display: block;
+      margin: auto;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    #result {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #059669;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Basic Artificial Intelligence Quiz</h1>
+    <p class="description">
+      Test your knowledge about Artificial Intelligence definitions, types, examples, and techniques.
+    </p>
+
+    <form id="quizForm">
+
+      <div class="question">
+        <h3>1. What is Artificial Intelligence (AI)?</h3>
+        <label><input type="radio" name="q1" value="0"> A machine that only stores data</label>
+        <label><input type="radio" name="q1" value="1"> A system that simulates human intelligence</label>
+        <label><input type="radio" name="q1" value="0"> A type of internet cable</label>
+      </div>
+
+      <div class="question">
+        <h3>2. Which of the following is a type of AI?</h3>
+        <label><input type="radio" name="q2" value="1"> Narrow AI</label>
+        <label><input type="radio" name="q2" value="0"> Plastic AI</label>
+        <label><input type="radio" name="q2" value="0"> Circular AI</label>
+      </div>
+
+      <div class="question">
+        <h3>3. Which example uses AI?</h3>
+        <label><input type="radio" name="q3" value="0"> Traditional calculator</label>
+        <label><input type="radio" name="q3" value="1"> Voice assistant like Siri</label>
+        <label><input type="radio" name="q3" value="0"> Flashlight</label>
+      </div>
+
+      <div class="question">
+        <h3>4. What technique allows AI to learn from data?</h3>
+        <label><input type="radio" name="q4" value="1"> Machine Learning</label>
+        <label><input type="radio" name="q4" value="0"> Cable Networking</label>
+        <label><input type="radio" name="q4" value="0"> Database Printing</label>
+      </div>
+
+      <div class="question">
+        <h3>5. Which AI field focuses on understanding human language?</h3>
+        <label><input type="radio" name="q5" value="0"> Computer Hardware</label>
+        <label><input type="radio" name="q5" value="1"> Natural Language Processing</label>
+        <label><input type="radio" name="q5" value="0"> Data Wiring</label>
+      </div>
+
+      <div class="question">
+        <h3>6. Which company created ChatGPT?</h3>
+        <label><input type="radio" name="q6" value="1"> OpenAI</label>
+        <label><input type="radio" name="q6" value="0"> Intel</label>
+        <label><input type="radio" name="q6" value="0"> Nokia</label>
+      </div>
+
+      <div class="question">
+        <h3>7. What is the main goal of AI?</h3>
+        <label><input type="radio" name="q7" value="0"> Increase paper usage</label>
+        <label><input type="radio" name="q7" value="1"> Perform tasks requiring human intelligence</label>
+        <label><input type="radio" name="q7" value="0"> Replace electricity</label>
+      </div>
+
+      <div class="question">
+        <h3>8. Which AI technique is inspired by the human brain?</h3>
+        <label><input type="radio" name="q8" value="1"> Neural Networks</label>
+        <label><input type="radio" name="q8" value="0"> Fiber Optics</label>
+        <label><input type="radio" name="q8" value="0"> CPU Cooling</label>
+      </div>
+
+      <button type="button" onclick="submitQuiz()">Submit Quiz</button>
+    </form>
+
+    <div id="result"></div>
+
+    <div class="footer">
+      Created for AI learning and audience engagement.
+    </div>
+  </div>
+
+  <script>
+    function submitQuiz() {
+      let score = 0;
+      const totalQuestions = 8;
+
+      for (let i = 1; i <= totalQuestions; i++) {
+        const answers = document.getElementsByName('q' + i);
+        for (const answer of answers) {
+          if (answer.checked) {
+            score += Number(answer.value);
+          }
+        }
+      }
+
+      document.getElementById('result').innerHTML =
+        `You scored ${score} out of ${totalQuestions}`;
+    }
+  </script>
+</body>
+</html>
